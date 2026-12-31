@@ -1,0 +1,21 @@
+{
+ "id": "com.xiaodoubao.doubletaplock",
+ "name": "DoubleTapLock 双击锁屏",
+ "version": "1.0.0",
+ "author": "小豆包",
+ "description": "双击主屏幕空白处锁屏，不用按侧边键。",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "home",
+   "title": "主屏幕双击锁屏",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "双击图标、文件夹和 Dock 不会触发。"
+  }
+ ],
+ "script": "// DoubleTapLock - double-tap empty home screen area to lock.\n// Hooks touchesEnded on the root folder view; ignores icons, folders, dock and controls.\nlet on = true;\nfunction isBlocked(view, root) {\n  for (let v = view; v && v !== root; v = v.superview()) {\n    const name = String(v.class());\n    if (name.includes(\"IconView\") || name.includes(\"FolderIcon\") ||\n        name.includes(\"Dock\") || name.includes(\"Control\")) return true;\n    try { if (v.isKindOfClass_(cls(\"UIControl\"))) return true; } catch (e) {}\n  }\n  return false;\n}\nhook(\"SBRootFolderView\", \"touchesEnded:withEvent:\", (self, orig, touches, event) => {\n  orig(touches, event);\n  if (!on || !pref(\"home\")) return;\n  try {\n    const touch = touches.anyObject();\n    if (!touch || touch.tapCount() !== 2) return;\n    if (isBlocked(touch.view(), self)) return;\n    cls(\"SpringBoard\").sharedApplication().call(\"_simulateLockButtonPress\");\n  } catch (e) { log(\"DoubleTapLock error\", String(e)); }\n});\nonSwitch(state => { on = state; });\nlog(\"DoubleTapLock loaded on\", device.model, device.system);\n"
+}
