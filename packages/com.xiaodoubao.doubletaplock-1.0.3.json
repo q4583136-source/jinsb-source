@@ -1,0 +1,21 @@
+{
+ "id": "com.xiaodoubao.doubletaplock",
+ "name": "DoubleTapLock 双击锁屏",
+ "version": "1.0.3",
+ "author": "小豆包",
+ "description": "双击主屏幕空白处锁屏，不用按侧边键。",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "home",
+   "title": "主屏幕双击锁屏",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "双击图标、文件夹和 Dock 不会触发。"
+  }
+ ],
+ "script": "// DoubleTapLock v1.0.3 - timing only, never touch the touches object.\nlet on = true;\nlet lastEnd = 0;\nlet locking = false;\nfunction lock() {\n  if (locking) { log(\"DoubleTapLock skip repeat\"); return; }\n  locking = true;\n  try {\n    log(\"DoubleTapLock locking\");\n    const sb = cls(\"SpringBoard\").sharedApplication();\n    log(\"DoubleTapLock sb ok\");\n    sb.call(\"_simulateLockButtonPress\");\n    log(\"DoubleTapLock lock sent\");\n  } catch (e) { log(\"DoubleTapLock lock error\", String(e)); }\n  after(3, () => { locking = false; log(\"DoubleTapLock unlock guard\"); });\n}\ntry {\n  hook(\"SBIconListView\", \"touchesEnded:withEvent:\", (self, orig, touches, event) => {\n    log(\"DoubleTapLock end\");\n    orig(touches, event);\n    if (!on) return;\n    try {\n      const home = pref(\"home\");\n      if (home === false) return;\n      const now = Date.now();\n      const gap = now - lastEnd;\n      log(\"DoubleTapLock gap\", gap);\n      lastEnd = now;\n      if (gap > 60 && gap < 400) { lastEnd = 0; lock(); }\n    } catch (e) { log(\"DoubleTapLock error\", String(e)); }\n  });\n  log(\"DoubleTapLock hooked SBIconListView v1.0.3\");\n} catch (e) { log(\"DoubleTapLock hook failed\", String(e)); }\nonSwitch(state => { on = state; log(\"DoubleTapLock switch\", state); });\nlog(\"DoubleTapLock loaded v1.0.3 on\", device.model, device.system);\n"
+}
