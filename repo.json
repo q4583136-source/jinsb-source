@@ -10,7 +10,7 @@
    "description": "双击主屏幕空白处锁屏，不用按侧边键。",
    "section": "Home Screen",
    "file": "packages/com.xiaodoubao.doubletaplock-1.0.0.json",
-   "sha256": "b3992f5e2c93157ceb5449896573e53f68ab95f007217b6e7fd3457dc16654cf"
+   "sha256": "63d4ac5e695cac5d4a326465bdfc9ea1119790ea0b6e2ac0810afb6cfb62eb2b"
   }
  ],
  "icon": "icon.png"
