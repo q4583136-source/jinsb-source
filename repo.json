@@ -5,12 +5,12 @@
   {
    "id": "com.xiaodoubao.doubletaplock",
    "name": "DoubleTapLock 双击锁屏",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "小豆包",
    "description": "双击主屏幕空白处锁屏，不用按侧边键。",
    "section": "Home Screen",
-   "file": "packages/com.xiaodoubao.doubletaplock-1.0.0.json",
-   "sha256": "63d4ac5e695cac5d4a326465bdfc9ea1119790ea0b6e2ac0810afb6cfb62eb2b"
+   "file": "packages/com.xiaodoubao.doubletaplock-1.0.1.json",
+   "sha256": "731a6e1ee8707c106101b64fbb805dfdaf4745e50501d6bd2f4242ab71035081"
   }
  ],
  "icon": "icon.png"
