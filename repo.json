@@ -25,12 +25,12 @@
   {
    "id": "com.xiaodoubao.ipaddock",
    "name": "iPad程序坞",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "小豆包",
-   "description": "iPad浮动程序坞，开启后可能需要注销生效。",
+   "description": "iPad浮动程序坞，开启后注销再注入生效。",
    "section": "SpringBoard",
-   "file": "packages/com.xiaodoubao.ipaddock-1.0.0.json",
-   "sha256": "e39c1b8616b92cd9763b6793a0d196a4dc1befbcd2af33bf35979d8074ebb5de"
+   "file": "packages/com.xiaodoubao.ipaddock-1.0.1.json",
+   "sha256": "9321f62ce94da727dbb66d65ff876613f9b55f2c2feb3e17c503d5afa13e2793"
   }
  ],
  "icon": "icon.png"

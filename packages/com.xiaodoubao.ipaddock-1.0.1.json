@@ -1,0 +1,15 @@
+{
+ "id": "com.xiaodoubao.ipaddock",
+ "name": "iPad程序坞",
+ "version": "1.0.1",
+ "author": "小豆包",
+ "section": "SpringBoard",
+ "description": "iPad浮动程序坞，开启后注销再注入生效。",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "开启后注销，再注入。"
+  }
+ ],
+ "script": "// iPad程序坞 v1.0.1 - class-method gates via always()\ntry{always(\"+SBFloatingDockController\",\"isFloatingDockSupported\",1);log(\"iPad程序坞 gate1 on\");}catch(e){log(\"iPad程序坞 gate1\",String(e));}\ntry{always(\"+SBFloatingDockController\",\"isFloatingDockUtilitiesSupported\",1);log(\"iPad程序坞 gate2 on\");}catch(e){log(\"iPad程序坞 gate2\",String(e));}\n"
+}
