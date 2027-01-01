@@ -1,0 +1,21 @@
+{
+ "id": "com.xiaodoubao.doubletaplock",
+ "name": "DoubleTapLock 双击锁屏",
+ "version": "2.0.0",
+ "author": "小豆包",
+ "section": "Home Screen",
+ "description": "双击主屏幕空白处锁屏（kolbicz Cyanide 逻辑移植：排除图标/小组件/Dock/密码界面）。",
+ "prefs": [
+  {
+   "key": "home",
+   "title": "主屏幕双击锁屏",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "双击图标、小组件、文件夹和 Dock 不会触发。"
+  }
+ ],
+ "script": "// DoubleTapLock v2.0.0 - ported logic from kolbicz Cyanide double-tap to lock:\n// one surface only, exclude icons/widgets/dock/passcode, lock via _simulateLockButtonPress.\nlet on = true;\nfunction isBlocked(view) {\n  for (let v = view; v; v = v.superview()) {\n    const name = String(v.class());\n    if (name.includes(\"IconView\") || name.includes(\"FolderIcon\") || name.includes(\"Widget\") ||\n        name.includes(\"Dock\") || name.includes(\"Passcode\") || name.includes(\"Control\")) return true;\n    try { if (v.isKindOfClass_(cls(\"UIControl\"))) return true; } catch (e) {}\n  }\n  return false;\n}\nfunction lock() {\n  try { cls(\"SpringBoard\").sharedApplication().call(\"_simulateLockButtonPress\"); }\n  catch (e) { log(\"DoubleTapLock lock error\", String(e)); }\n}\ntry {\n  hook(\"SBIconListView\", \"touchesEnded:withEvent:\", (self, orig, touches, event) => {\n    orig(touches, event);\n    if (!on || pref(\"home\") === false) return;\n    try {\n      const touch = touches.anyObject();\n      if (touch && touch.tapCount() === 2 && !isBlocked(touch.view())) lock();\n    } catch (e) { log(\"DoubleTapLock error\", String(e)); }\n  });\n  log(\"DoubleTapLock v2 hooked SBIconListView\");\n} catch (e) { log(\"DoubleTapLock hook failed\", String(e)); }\nonSwitch(state => { on = state; });\n"
+}
