@@ -11,6 +11,26 @@
    "section": "Home Screen",
    "file": "packages/com.xiaodoubao.doubletaplock-2.0.0.json",
    "sha256": "2583b00593a288fc386a9664bdfac7075d04a0e5a9d10852db41af1ff370413c"
+  },
+  {
+   "id": "com.xiaodoubao.hidehomebar",
+   "name": "隐藏底部横条",
+   "version": "1.0.0",
+   "author": "小豆包",
+   "description": "隐藏底部横条（Home指示条），重启/注销后恢复。",
+   "section": "SpringBoard",
+   "file": "packages/com.xiaodoubao.hidehomebar-1.0.0.json",
+   "sha256": "1a6b15766714e16cea7cfa86453ad9dd73a4b507f3c7025b29ebb9ebabae78d9"
+  },
+  {
+   "id": "com.xiaodoubao.ipaddock",
+   "name": "iPad程序坞",
+   "version": "1.0.0",
+   "author": "小豆包",
+   "description": "iPad浮动程序坞，开启后可能需要注销生效。",
+   "section": "SpringBoard",
+   "file": "packages/com.xiaodoubao.ipaddock-1.0.0.json",
+   "sha256": "e39c1b8616b92cd9763b6793a0d196a4dc1befbcd2af33bf35979d8074ebb5de"
   }
  ],
  "icon": "icon.png"
