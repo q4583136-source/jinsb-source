@@ -1,0 +1,15 @@
+{
+ "id": "com.xiaodoubao.ipaddock",
+ "name": "iPad程序坞",
+ "version": "1.0.0",
+ "author": "小豆包",
+ "section": "SpringBoard",
+ "description": "iPad浮动程序坞，开启后可能需要注销生效。",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "iPad浮动程序坞，开启后可能需要注销生效。"
+  }
+ ],
+ "script": "// iPad程序坞 - kolbicz Cyanide floatingdock logic: open SBFloatingDockController gate\ntry{hook(\"SBFloatingDockController\",\"isFloatingDockSupported\",(self,orig)=>true);log(\"iPad程序坞 gate on, respring may be needed\");}catch(e){log(\"iPad程序坞 error\",String(e));}\n"
+}
